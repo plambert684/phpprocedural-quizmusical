@@ -3,6 +3,7 @@
 session_start();
 
 require_once 'classes/Database.php';
+require_once 'classes/Badge.php';
 
 if (!isset($_SESSION['user_id'])) {
     header('Location: login.php');
@@ -99,6 +100,8 @@ $prefStmt = $pdo->prepare($sqlThemePref);
 $prefStmt->execute([$userId]);
 $themePref = $prefStmt->fetch();
 
+$badgesObtenus = Badge::getUserBadges($pdo, $userId);
+
 $inscriptionAff = '-';
 if ($dateInscription) {
     try {
@@ -161,6 +164,25 @@ if ($dateInscription) {
                 <div><?php echo $themePref ? htmlspecialchars($themePref['titre']) : 'Aucun thème préféré (pas encore de parties)'; ?></div>
                 <div><?php echo $themePref ? ('Le plus joué (' . (int)$themePref['nb'] . ' fois)') : ''; ?></div>
             </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Mes badges</h2>
+        <div>
+            <?php if (!empty($badgesObtenus)): ?>
+                <ul>
+                    <?php foreach ($badgesObtenus as $b): ?>
+                        <li>
+                            <strong><?php echo htmlspecialchars($b['libelle']); ?></strong>
+                            <span>- <?php echo htmlspecialchars($b['description']); ?></span>
+                            <em>(<?php echo (new DateTime($b['earned_at']))->format('d/m/Y H:i'); ?>)</em>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php else: ?>
+                <p>Aucun badge obtenu pour le moment.</p>
+            <?php endif; ?>
         </div>
     </section>
 

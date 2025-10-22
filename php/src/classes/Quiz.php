@@ -216,9 +216,12 @@ class Quiz {
             $userId,
             $this->themeInfo['id'],
             $score,
-            count($this->questions),  // Nombre de questions (normalement 5)
+            count($this->questions),
             $tempsSecondes
         ]);
+        require_once __DIR__ . '/Badge.php';
+        $playedAt = date('Y-m-d H:i:s');
+        Badge::evaluateAndAward($pdo, $userId, (int)$this->themeInfo['id'], (int)$score, (int)count($this->questions), $playedAt);
     }
 
     // ====== GETTERS ======
