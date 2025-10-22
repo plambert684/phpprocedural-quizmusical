@@ -154,7 +154,7 @@ if ($dateInscription) {
     </section>
 
     <section>
-        <h2>Statistiques</h2>
+        <h2>Statistique</h2>
         <div>
             <div>
                 <div><?php echo $totalParties; ?></div>
